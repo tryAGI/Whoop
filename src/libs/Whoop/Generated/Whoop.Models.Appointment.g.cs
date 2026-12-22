@@ -9,11 +9,11 @@ namespace Whoop
     public sealed partial class Appointment
     {
         /// <summary>
-        /// The start time of the appointment
+        /// The service request IDs associated with this appointment
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("start_time")]
+        [global::System.Text.Json.Serialization.JsonPropertyName("service_request_ids")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.DateTime StartTime { get; set; }
+        public required global::System.Collections.Generic.IList<global::System.Guid> ServiceRequestIds { get; set; }
 
         /// <summary>
         /// The time the appointment was created
@@ -23,11 +23,11 @@ namespace Whoop
         public required global::System.DateTime CreatedAt { get; set; }
 
         /// <summary>
-        /// The service request IDs associated with this appointment
+        /// The start time of the appointment
         /// </summary>
-        [global::System.Text.Json.Serialization.JsonPropertyName("service_request_ids")]
+        [global::System.Text.Json.Serialization.JsonPropertyName("start_time")]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::System.Collections.Generic.IList<global::System.Guid> ServiceRequestIds { get; set; }
+        public required global::System.DateTime StartTime { get; set; }
 
         /// <summary>
         ///
@@ -45,28 +45,28 @@ namespace Whoop
         /// <summary>
         /// Initializes a new instance of the <see cref="Appointment" /> class.
         /// </summary>
-        /// <param name="startTime">
-        /// The start time of the appointment
+        /// <param name="serviceRequestIds">
+        /// The service request IDs associated with this appointment
         /// </param>
         /// <param name="createdAt">
         /// The time the appointment was created
         /// </param>
-        /// <param name="serviceRequestIds">
-        /// The service request IDs associated with this appointment
+        /// <param name="startTime">
+        /// The start time of the appointment
         /// </param>
         /// <param name="type"></param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public Appointment(
-            global::System.DateTime startTime,
-            global::System.DateTime createdAt,
             global::System.Collections.Generic.IList<global::System.Guid> serviceRequestIds,
+            global::System.DateTime createdAt,
+            global::System.DateTime startTime,
             string type)
         {
-            this.StartTime = startTime;
-            this.CreatedAt = createdAt;
             this.ServiceRequestIds = serviceRequestIds ?? throw new global::System.ArgumentNullException(nameof(serviceRequestIds));
+            this.CreatedAt = createdAt;
+            this.StartTime = startTime;
             this.Type = type ?? throw new global::System.ArgumentNullException(nameof(type));
         }
 
