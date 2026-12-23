@@ -1385,6 +1385,11 @@
         "required" : [ "created_at", "service_request_ids", "start_time", "type" ],
         "type" : "object",
         "properties" : {
+          "created_at" : {
+            "type" : "string",
+            "description" : "The time the appointment was created",
+            "format" : "date-time"
+          },
           "service_request_ids" : {
             "type" : "array",
             "description" : "The service request IDs associated with this appointment",
@@ -1393,11 +1398,6 @@
               "description" : "The service request IDs associated with this appointment",
               "format" : "uuid"
             }
-          },
-          "created_at" : {
-            "type" : "string",
-            "description" : "The time the appointment was created",
-            "format" : "date-time"
           },
           "start_time" : {
             "type" : "string",
